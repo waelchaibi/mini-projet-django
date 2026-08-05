@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.name }} — NeoShop{% endblock %}
+
+{% block content %}
+<section class="detail">
+    <a href="{% url 'catalogue' %}" class="back">&larr; Retour au catalogue</a>
+
+    <div class="detail-grid">
+        <div class="detail-img">
+            {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+            <div class="img-placeholder big">{{ product.name|slice:":1" }}</div>
+            {% endif %}
+        </div>
+        <div class="detail-info">
+            <span class="badge">{{ product.get_category_display }}</span>
+            <h1 class="neon-purple">{{ product.name }}</h1>
+            <p class="price big">{{ product.price }} €</p>
+            <p class="description">{{ product.description }}</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

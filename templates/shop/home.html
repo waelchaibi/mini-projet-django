@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}NeoShop — Accueil{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Bienvenue sur <span class="neon-green">NEO</span><span class="neon-purple">SHOP</span></h1>
+    <p class="hero-text">La boutique cyberpunk pour tes gadgets high-tech. Hardware, software, accessoires — plonge dans le futur.</p>
+    <a href="{% url 'catalogue' %}" class="btn btn-green">Explorer le catalogue</a>
+</section>
+
+<section class="preview">
+    <h2 class="neon-yellow">Quelques produits</h2>
+    <div class="grid">
+        {% for product in products %}
+        <a href="{% url 'product_detail' product.pk %}" class="card">
+            {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+            <div class="img-placeholder">{{ product.name|slice:":1" }}</div>
+            {% endif %}
+            <h3>{{ product.name }}</h3>
+            <p class="price">{{ product.price }} €</p>
+        </a>
+        {% empty %}
+        <p>Aucun produit pour le moment.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
